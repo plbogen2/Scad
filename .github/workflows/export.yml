@@ -82,22 +82,3 @@ jobs:
           name: ${{ matrix.project }}-PNGs
           path: ${{ matrix.project }}/PNGs/*.png
           if-no-files-found: warn
-
-      # Commit generated files back. Each parallel job only touches its own dir.
-      # CRITICAL: -f bypasses .gitignore; files land in LFS via .gitattributes
-      - name: Commit Generated Files – ${{ matrix.project }}
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add -f ${{ matrix.project }}/STLs/ ${{ matrix.project }}/PNGs/
-          if git diff --staged --quiet; then
-            echo "No generated file changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: auto-generate ${{ matrix.project }} [skip ci]"
-          for i in 1 2 3; do
-            git pull --rebase && git push && exit 0
-            echo "Push race, retrying ($i/3)..."
-            sleep 2
-          done
-          exit 1
