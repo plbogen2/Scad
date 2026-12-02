@@ -87,7 +87,7 @@ foreach ($scadFile in $allScadFiles) {
 
     # --- STL ---
     if (Test-Path $stlFile) { Remove-Item -LiteralPath $stlFile -Force }
-    & $osPath @("-o", $stlFile, "--enable", "all", $scadFile.FullName)
+    & $osPath @("-o", $stlFile, "--export-format", "binstl", "--enable", "all", $scadFile.FullName)
 
     if ((Test-Path $stlFile) -and (Get-Item $stlFile).Length -gt 0) {
         Write-Host "  [STL] OK -> $stlFile" -ForegroundColor Green

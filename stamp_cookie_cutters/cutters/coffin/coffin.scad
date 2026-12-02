@@ -1,4 +1,4 @@
-use <../lib/stamp_cookie.scad>
+use <../../lib/stamp_cookie.scad>
 
 /* [File] */
 cut_pattern = "coffin.svg";
