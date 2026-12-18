@@ -84,6 +84,10 @@ $labeledTargets = @(
 
 if ($Trays.Count -gt 0) {
     $labeledTargets = $labeledTargets | Where-Object { $Trays -contains $_.Name }
+    if ($labeledTargets.Count -eq 0 -and -not ($Trays -contains "person_tokens_display_lid")) {
+        Write-Host "ERROR: No matching trays found for -Trays $($Trays -join ', ')" -ForegroundColor Red
+        exit 1
+    }
 }
 
 function Invoke-StlExport {
@@ -110,11 +114,11 @@ function Invoke-StlExport {
     Write-Host "Exporting: $OutName" -ForegroundColor Yellow
     & $osPath @argsList
 
-    if ((Test-Path -LiteralPath $stlFile) -and (Get-Item -LiteralPath $stlFile).Length -gt 0) {
+    if (($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $stlFile) -and (Get-Item -LiteralPath $stlFile).Length -gt 0) {
         Write-Host "  [STL] OK -> $OutName.stl" -ForegroundColor Green
         return $true
     } else {
-        Write-Host "  [STL] FAILED -> $OutName.stl" -ForegroundColor Red
+        Write-Host "  [STL] FAILED -> $OutName.stl (exit=$LASTEXITCODE)" -ForegroundColor Red
         return $false
     }
 }
@@ -213,10 +217,10 @@ translate([72, 0, 0]) {
         )
         Remove-Item -LiteralPath $tmpScad -Force -ErrorAction SilentlyContinue
 
-        if (Test-Path -LiteralPath $pngFile) {
+        if (($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $pngFile) -and (Get-Item -LiteralPath $pngFile).Length -gt 0) {
             Write-Host "  [PNG] OK -> $($v.Png)" -ForegroundColor Green
         } else {
-            Write-Host "  [PNG] FAILED -> $($v.Png)" -ForegroundColor Red
+            Write-Host "  [PNG] FAILED -> $($v.Png) (exit=$LASTEXITCODE)" -ForegroundColor Red
             $anyFailed = $true
         }
     }

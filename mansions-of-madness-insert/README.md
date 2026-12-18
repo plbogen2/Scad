@@ -15,7 +15,7 @@ Each of the 14 labeled parts exports as a matched coordinate pair (`<name>_body.
    - Floor labels are `0.4 mm` deep (`2` layers at `0.20 mm` layer height).
    - Exterior `the_sheep` front/back wall labels are `0.5 mm` deep and `4.2–6.0 mm` tall (~`21–30` vertical layers on INDX; fast with docked nozzles, or assign `_labels` to Tool 0 if you want debossed single-color text).
 4. **Print settings (`0.4 mm` nozzle):** `0.20 mm STRUCTURAL`, `3` perimeters, `15% Gyroid`, **no supports** on any part.
-5. **Plate 6 divider split:** Right-click `monster_tile_dividers_body.stl` (and `_labels.stl` if printing multicolor) → **Split → To objects** to arrange the 5 dividers (`45.2 × 45.5 × 1.4 mm` each) into a 3×2 grid.
+5. **Plate 6 dividers (multicolor vs. single-color):** For multicolor INDX, keep the paired 5-divider strip intact (`monster_tile_dividers_body.stl` + `monster_tile_dividers_labels.stl`, `45.2 × 235.5 mm`, rotated 90° to `235.5 × 45.2 mm` above `inv_overflow` on Plate 6 — do **not** run **Split → To objects** on the multicolor pair, which would detach the 16 tab glyphs to `z = 0`). Use **Split → To objects** only if printing single-color `monster_tile_dividers_body.stl` in a 3×2 grid.
 
 ## 6-Plate Build Layout (`298 × 275 mm` CORE One L+ INDX Bed, `10 mm` Gaps)
 
@@ -26,7 +26,7 @@ Each of the 14 labeled parts exports as a matched coordinate pair (`<name>_body.
 | **Plate 3** | `small_monsters_bot`, `small_monsters_top`, `inv_2e_bot` *(rot 90°)*, `inv_2e_top` *(rot 90°)* | `290.0 × 226.0 mm` | `8.0 / 49.0 mm` | `26.0 mm` |
 | **Plate 4** | `inv_1e_resin`, `inv_1e_plastic`, `sheets_wall_id`, `hazards_4lane` *(rot 90°)*, `clues_solo` *(rot 90°)* | `250.0 × 248.0 mm` | `48.0 / 27.0 mm` | `24.0 mm` |
 | **Plate 5** | `monster_tiles_az`, `monster_bases_rack` | `174.0 × 212.0 mm` | `124.0 / 63.0 mm` | `64.0 mm` |
-| **Plate 6** | `inv_overflow`, `monster_tile_dividers` *(5 pcs in 3×2 grid)* | `281.6 × 101.0 mm` | `16.4 / 174.0 mm` | `24.0 mm` |
+| **Plate 6** | `inv_overflow`, `monster_tile_dividers` *(intact strip rot 90° for multicolor: `235.5 × 45.2 mm`)* | `235.5 × 121.2 mm` | `62.5 / 153.8 mm` | `24.0 mm` |
 
 ## Complete 13-Tray Labeled Flat-Lay & Location Map
 
