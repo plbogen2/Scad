@@ -8,6 +8,7 @@ A collection of independent, parametric [OpenSCAD](https://openscad.org/) projec
 |---|---|
 | [`thing-o-matic-atx-plate/`](./thing-o-matic-atx-plate/) | Parametric ATX cutout cover plate for a Thing-O-Matic / Smoothieboard enclosure |
 | [`stamp_cookie_cutters/`](./stamp_cookie_cutters/) | Parametric stamp-style cookie cutters in various shapes |
+| [`mansions-of-madness-insert/`](./mansions-of-madness-insert/) | BIT v4.18.1 labeled flat-lay Mansions of Madness core-box organizer with INDX multicolor `PRINT_GROUP` exports |
 
 ## How It Works
 
