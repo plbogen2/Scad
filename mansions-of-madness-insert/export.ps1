@@ -83,7 +83,7 @@ $labeledTargets = @(
 )
 
 if ($Trays.Count -gt 0) {
-    $labeledTargets = $labeledTargets | Where-Object { $Trays -contains $_.Name }
+    $labeledTargets = @($labeledTargets | Where-Object { $Trays -contains $_.Name })
     if ($labeledTargets.Count -eq 0 -and -not ($Trays -contains "person_tokens_display_lid")) {
         Write-Host "ERROR: No matching trays found for -Trays $($Trays -join ', ')" -ForegroundColor Red
         exit 1
@@ -107,8 +107,9 @@ function Invoke-StlExport {
     foreach ($d in $ExtraDefs) {
         $argsList += @("-D", $d)
     }
-    $argsList += @("-D", "g_isolated_print_box=""$BoxName""")
-    $argsList += @("-D", "g_print_group=""$PrintGroup""")
+    $q = if ($PSVersionTable.PSVersion.Major -lt 7 -or ($PSVersionTable.PSVersion.Major -eq 7 -and $PSVersionTable.PSVersion.Minor -lt 3)) { '\"' } else { '"' }
+    $argsList += @("-D", "g_isolated_print_box=$q$BoxName$q")
+    $argsList += @("-D", "g_print_group=$q$PrintGroup$q")
     $argsList += @($scadFile)
 
     Write-Host "Exporting: $OutName" -ForegroundColor Yellow

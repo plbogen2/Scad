@@ -13,9 +13,9 @@ Each of the 14 labeled parts exports as a matched coordinate pair (`<name>_body.
 2. When prompted *"Load these files as a single object with multiple parts?"*, click **Yes**.
 3. Assign **Tool 0** (body filament) to `_body` and **Tool 1** (contrast label filament) to `_labels`.
    - Floor labels are `0.4 mm` deep (`2` layers at `0.20 mm` layer height).
-   - Exterior `the_sheep` front/back wall labels are `0.5 mm` deep and `4.2–6.0 mm` tall (~`21–30` vertical layers on INDX; fast with docked nozzles, or assign `_labels` to Tool 0 if you want debossed single-color text).
+   - Exterior `the_sheep` front/back wall labels are `0.5 mm` deep and `4.2–6.0 mm` tall (~`21–30` vertical layers on INDX; fast with docked nozzles, or omit `<name>_labels.stl` and print only `<name>_body.stl` if you want debossed single-color text).
 4. **Print settings (`0.4 mm` nozzle):** `0.20 mm STRUCTURAL`, `3` perimeters, `15% Gyroid`, **no supports** on any part.
-5. **Plate 6 dividers (multicolor vs. single-color):** For multicolor INDX, keep the paired 5-divider strip intact (`monster_tile_dividers_body.stl` + `monster_tile_dividers_labels.stl`, `45.2 × 235.5 mm`, rotated 90° to `235.5 × 45.2 mm` above `inv_overflow` on Plate 6 — do **not** run **Split → To objects** on the multicolor pair, which would detach the 16 tab glyphs to `z = 0`). Use **Split → To objects** only if printing single-color `monster_tile_dividers_body.stl` in a 3×2 grid.
+5. **Plate 6 dividers (multicolor vs. single-color):** For multicolor INDX, keep the paired 5-divider strip intact (`monster_tile_dividers_body.stl` + `monster_tile_dividers_labels.stl`, `45.2 × 235.5 mm`, rotated 90° to `235.5 × 45.2 mm` above `inv_overflow` on Plate 6 — do **not** run **Split → To objects** on the multicolor pair, which would detach the 15 tab glyphs to `z = 0`). Use **Split → To objects** only if printing single-color `monster_tile_dividers_body.stl` in a 3×2 grid.
 
 ## 6-Plate Build Layout (`298 × 275 mm` CORE One L+ INDX Bed, `10 mm` Gaps)
 
